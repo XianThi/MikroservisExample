@@ -1,0 +1,113 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{ABE66B30-BD47-A7B2-B17B-5BA67959B026}|APIGateway\\APIGateway.csproj|c:\\users\\xianthi\\desktop\\bskurs\\webprogramming\\netcore\\mikroservisexample\\apigateway\\ocelotsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{ABE66B30-BD47-A7B2-B17B-5BA67959B026}|APIGateway\\APIGateway.csproj|solutionrelative:apigateway\\ocelotsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6BCC5D4C-DCFD-F350-0302-6CEEC93FCB6D}|OrderService\\OrderService.csproj|c:\\users\\xianthi\\desktop\\bskurs\\webprogramming\\netcore\\mikroservisexample\\orderservice\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6BCC5D4C-DCFD-F350-0302-6CEEC93FCB6D}|OrderService\\OrderService.csproj|solutionrelative:orderservice\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6BCC5D4C-DCFD-F350-0302-6CEEC93FCB6D}|OrderService\\OrderService.csproj|c:\\users\\xianthi\\desktop\\bskurs\\webprogramming\\netcore\\mikroservisexample\\orderservice\\infrastructure\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6BCC5D4C-DCFD-F350-0302-6CEEC93FCB6D}|OrderService\\OrderService.csproj|solutionrelative:orderservice\\infrastructure\\service.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{6BCC5D4C-DCFD-F350-0302-6CEEC93FCB6D}|OrderService\\OrderService.csproj|c:\\users\\xianthi\\desktop\\bskurs\\webprogramming\\netcore\\mikroservisexample\\orderservice\\interfaces\\iorderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{6BCC5D4C-DCFD-F350-0302-6CEEC93FCB6D}|OrderService\\OrderService.csproj|solutionrelative:orderservice\\interfaces\\iorderservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7AE892A4-0767-4B96-91AD-6C42ACC5798E}|ProductService\\ProductService.csproj|c:\\users\\xianthi\\desktop\\bskurs\\webprogramming\\netcore\\mikroservisexample\\productservice\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7AE892A4-0767-4B96-91AD-6C42ACC5798E}|ProductService\\ProductService.csproj|solutionrelative:productservice\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "ocelotSettings.json",
+              "DocumentMoniker": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\APIGateway\\ocelotSettings.json",
+              "RelativeDocumentMoniker": "APIGateway\\ocelotSettings.json",
+              "ToolTip": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\APIGateway\\ocelotSettings.json",
+              "RelativeToolTip": "APIGateway\\ocelotSettings.json",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABkAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-04T08:59:06.593Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "IOrderService.cs",
+              "DocumentMoniker": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\OrderService\\Interfaces\\IOrderService.cs",
+              "RelativeDocumentMoniker": "OrderService\\Interfaces\\IOrderService.cs",
+              "ToolTip": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\OrderService\\Interfaces\\IOrderService.cs",
+              "RelativeToolTip": "OrderService\\Interfaces\\IOrderService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T08:55:37.726Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Service.cs",
+              "DocumentMoniker": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\OrderService\\Infrastructure\\Service.cs",
+              "RelativeDocumentMoniker": "OrderService\\Infrastructure\\Service.cs",
+              "ToolTip": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\OrderService\\Infrastructure\\Service.cs",
+              "RelativeToolTip": "OrderService\\Infrastructure\\Service.cs",
+              "ViewState": "AgIAABIAAAAAAAAAAAAYwA0AAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T08:54:00.971Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\ProductService\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "ProductService\\Controllers\\ProductController.cs",
+              "ToolTip": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\ProductService\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "ProductService\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAACAAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T08:52:30.978Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\OrderService\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "OrderService\\Controllers\\OrderController.cs",
+              "ToolTip": "C:\\Users\\XianThi\\Desktop\\BSKurs\\WebProgramming\\netcore\\MikroservisExample\\OrderService\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "OrderService\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAAC4AAAAAAAAAAAAgwDUAAABbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-04T08:52:17.585Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
