@@ -1,0 +1,176 @@
+﻿services:
+  productservice:
+    image: ${DOCKER_REGISTRY-}productservice
+    container_name: product-service
+    networks:
+      - app-network
+    build:
+      context: .
+      dockerfile: ProductService/Dockerfile
+    ports:
+      - "5000:8080"
+      - "8080:8080"  # Alternatif port
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - DOTNET_URLS=http://+:8080
+    # Health check ekleyin
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    restart: unless-stopped
+
+  userservice:
+    image: ${DOCKER_REGISTRY-}userservice
+    container_name: user-service
+    networks:
+      - app-network
+    build:
+      context: .
+      dockerfile: UserService/Dockerfile
+    ports:
+      - "5001:8080"
+      - "8081:8080"  # Alternatif port
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - DOTNET_URLS=http://+:8080
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    restart: unless-stopped
+  
+  orderservice:
+    image: ${DOCKER_REGISTRY-}orderservice
+    container_name: order-service
+    networks:
+      - app-network
+    build:
+      context: .
+      dockerfile: OrderService/Dockerfile
+    ports:
+      - "5002:8080"
+      - "8082:8080"  # Alternatif port
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - DOTNET_URLS=http://+:8080
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    restart: unless-stopped
+  
+      
+  apigateway:
+    image: ${DOCKER_REGISTRY-}apigateway
+    container_name: apigateway
+    networks:
+      - app-network
+    build:
+      context: .
+      dockerfile: APIGateway/Dockerfile
+    ports:
+      - "8888:8080"
+      - "8889:8080"  # Alternatif port
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - DOTNET_URLS=http://+:8080
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    restart: unless-stopped
+  
+  userdb:
+    image: postgres:latest
+    container_name: user-service-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: UserDB
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: StrongPassword123!
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    ports:
+      - "5432:5432"
+    volumes:
+      - userdb_data:/var/lib/postgresql
+      - ./init-scripts/init-userdb.sql:/docker-entrypoint-initdb.d/init-userdb.sql
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  productdb:
+    image: postgres:latest
+    container_name: product-service-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ProductDB
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: StrongPassword123!
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    ports:
+      - "5433:5432"
+    volumes:
+      - productdb_data:/var/lib/postgresql
+      - ./init-scripts/init-productdb.sql:/docker-entrypoint-initdb.d/init-productdb.sql
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  orderdb:
+    image: postgres:latest
+    container_name: order-service-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: OrderDB
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: StrongPassword123!
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    ports:
+      - "5434:5432"
+    volumes:
+      - orderdb_data:/var/lib/postgresql
+      - ./init-scripts/init-orderdb.sql:/docker-entrypoint-initdb.d/init-orderdb.sql
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  adminer:
+    image: adminer
+    container_name: adminer
+    ports:
+      - "1234:8080"
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    driver: bridge
+volumes:
+    userdb_data:
+    productdb_data:
+    orderdb_data:
