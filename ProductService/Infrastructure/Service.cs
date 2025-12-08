@@ -32,9 +32,19 @@ namespace ProductService.Infrastructure
             return await _productRepository.GetProductByIdAsync(id);
         }
 
+        public async Task<int> GetStockAsync(int productId)
+        {
+            return await _productRepository.GetStockAsync(productId);
+        }
+
         public async Task<Product> UpdateProduct(Product product)
         {
             return await _productRepository.UpdateProduct(product);
+        }
+
+        public Task UpdateStockAsync(int productId, int quantity)
+        {
+            return _productRepository.UpdateStockAsync(productId, quantity);
         }
     }
 }

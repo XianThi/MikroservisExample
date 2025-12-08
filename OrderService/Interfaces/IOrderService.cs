@@ -9,5 +9,6 @@ namespace OrderService.Interfaces
         Task<int> AddOrderAsync(Order order);
         Task<int> DeleteOrderAsync(int id);
         Task<Order> UpdateOrder(Order order);
+        Task UpdateOrderStatusAsync(int orderId, OrderStatus orderStatus);
     }
 }

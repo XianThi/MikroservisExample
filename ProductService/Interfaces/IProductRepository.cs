@@ -9,5 +9,7 @@ namespace ProductService.Interfaces
         Task AddProduct(Product product);
         Task DeleteProductAsync(int id);
         Task<Product> UpdateProduct(Product product);
+        Task UpdateStockAsync(int productId, int quantity);
+        Task<int> GetStockAsync(int productId);
     }
 }

@@ -33,7 +33,9 @@ namespace OrderService.Infrastructure
 
         public async Task<Order> GetOrderByIdAsync(int id)
         {
-            return await _context.Orders.FindAsync(id);
+            return await _context.Orders
+                .Include(o => o.Items)
+                .FirstOrDefaultAsync(o => o.Id == id);
         }
 
         public async Task<Order> UpdateOrder(Order order)
@@ -41,6 +43,17 @@ namespace OrderService.Infrastructure
             _context.Orders.Update(order);
             await _context.SaveChangesAsync();
             return order;
+        }
+
+        public async Task UpdateOrderStatusAsync(int orderId, string status)
+        {
+            var order = await _context.Orders.FindAsync(orderId);
+            if (order != null)
+            {
+                var statusValue = Enum.Parse<OrderStatus>(status, true);
+                order.Status = statusValue;
+                await _context.SaveChangesAsync();
+            }
         }
     }
 }

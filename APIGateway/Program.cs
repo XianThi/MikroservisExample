@@ -20,13 +20,7 @@ ILoggerFactory loggerFactory = LoggerFactory.Create(loggingBuilder =>
 builder.Services.AddSingleton(loggerFactory);
 var app = builder.Build();
 app.UseRouting();
-app.UseEndpoints(endpoints =>
-{
-    endpoints.MapGet("/", async context =>
-    {
-        await context.Response.WriteAsync("API Gateway is running...");
-    });
-});
+app.MapGet("/", () => "API Gateway is running...");
 app.UseMiddleware<RequestResponseLoggingMiddleware>();
 app.UseOcelot().Wait();
 

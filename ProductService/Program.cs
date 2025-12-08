@@ -1,20 +1,22 @@
 ﻿using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using ProductService.Data;
-using System.Text;
-using Microsoft.EntityFrameworkCore;
-using ProductService.Interfaces;
+using ProductService.EventHandlers;
 using ProductService.Infrastructure;
+using ProductService.Interfaces;
+using RabbitMQ.Common;
+using RabbitMQ.Common.Consumers.ConcreteConsumers;
+using RabbitMQ.Common.Events;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddDbContext<ProductDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")).UseSnakeCaseNamingConvention());
-builder.Services.AddScoped<IProductRepository, ProductRepository>();
-builder.Services.AddScoped<IProductService, Service>();
-builder.Services.AddControllers();
+
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(c =>
@@ -69,6 +71,15 @@ builder.Services.AddAuthentication(options =>
     };
 
 });
+builder.Services.AddRabbitMQCommon(builder.Configuration);
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
+builder.Services.AddScoped<IProductService, Service>();
+// Event Handlers - ProductService için doğru handler
+builder.Services.AddScoped<IEventHandler<StockUpdateRequestEvent>, StockUpdateRequestEventHandler>();
+
+// RabbitMQ Consumer'ı Background Service olarak ekle
+builder.Services.AddHostedService<StockUpdateRequestConsumer>();
+builder.Services.AddControllers();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

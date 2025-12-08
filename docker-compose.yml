@@ -69,7 +69,29 @@
       start_period: 40s
     restart: unless-stopped
   
-      
+  paymentservice:
+    image: ${DOCKER_REGISTRY-}paymentservice
+    container_name: payment-service
+    networks:
+      - app-network
+    build:
+      context: .
+      dockerfile: PaymentService/Dockerfile
+    ports:
+      - "5003:8080"
+      - "8083:8080"  # Alternatif port
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - DOTNET_URLS=http://+:8080
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    restart: unless-stopped
+
   apigateway:
     image: ${DOCKER_REGISTRY-}apigateway
     container_name: apigateway
@@ -159,11 +181,47 @@
       timeout: 5s
       retries: 5
 
+  paymentdb:
+    image: postgres:latest
+    container_name: payment-service-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: PaymentDB
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: StrongPassword123!
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+    ports:
+      - "5435:5432"
+    volumes:
+      - paymentdb_data:/var/lib/postgresql
+      - ./init-scripts/init-paymentdb.sql:/docker-entrypoint-initdb.d/init-paymentdb.sql
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  
   adminer:
     image: adminer
     container_name: adminer
     ports:
       - "1234:8080"
+    networks:
+      - app-network
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: rabbitmq
+    ports:
+      - "5672:5672"   # AMQP port
+      - "15672:15672" # Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+    volumes:
+      - ./init-scripts/rabbitmq-init.sh:/docker-entrypoint-initdb.d/init-rabbitmq.sh
+      - rabbitmq_data:/var/lib/rabbitmq
     networks:
       - app-network
 
@@ -174,3 +232,5 @@ volumes:
     userdb_data:
     productdb_data:
     orderdb_data:
+    paymentdb_data:
+    rabbitmq_data:

@@ -1,4 +1,5 @@
-﻿using OrderService.Entities;
+﻿using Microsoft.OpenApi.Extensions;
+using OrderService.Entities;
 using OrderService.Interfaces;
 
 namespace OrderService.Infrastructure
@@ -34,6 +35,11 @@ namespace OrderService.Infrastructure
         public async Task<Order> UpdateOrder(Order order)
         {
             return await _orderRepository.UpdateOrder(order);
+        }
+
+        public Task UpdateOrderStatusAsync(int orderId, OrderStatus orderStatus)
+        {
+            return _orderRepository.UpdateOrderStatusAsync(orderId, orderStatus.ToString());
         }
     }
 }

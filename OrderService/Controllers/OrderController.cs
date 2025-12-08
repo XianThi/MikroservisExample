@@ -1,14 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.IdentityModel.Tokens;
-using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
-using System.Text.Json;
 using OrderService.Entities;
 using OrderService.Interfaces;
-using System.Threading.Tasks;
+using RabbitMQ.Common.Events;
 
 namespace OrderService.Controllers
 {
@@ -17,10 +11,12 @@ namespace OrderService.Controllers
     public class OrderController : ControllerBase
     {
         private readonly IOrderService _orderService;
+        private readonly IRabbitMQPublisher _rabbitMqPublisher;
 
-        public OrderController(IOrderService orderService)
+        public OrderController(IOrderService orderService, IRabbitMQPublisher rabbitMqPublisher)
         {
             _orderService = orderService;
+            _rabbitMqPublisher = rabbitMqPublisher;
         }
         [HttpGet]
         [Authorize]
@@ -47,10 +43,24 @@ namespace OrderService.Controllers
         public async Task<IActionResult> PostOrder(Order order)
         {
             var createdOrder = await _orderService.AddOrderAsync(order);
-            if(createdOrder == 0)
+            if (createdOrder == 0)
             {
                 return BadRequest("Order could not be created.");
             }
+            var orderEvent = new OrderCreatedEvent
+            {
+                OrderId = order.Id,
+                CustomerId = order.CustomerId,
+                TotalAmount = order.TotalPrice,
+                Items = order.Items.Select(i => new OrderItemDto
+                {
+                    ProductId = i.ProductId,
+                    Quantity = i.Quantity,
+                    Price = i.Price
+                }).ToList()
+            };
+
+            await _rabbitMqPublisher.PublishOrderCreatedAsync(orderEvent);
             return CreatedAtAction(nameof(GetOrderById), new { id = createdOrder }, order);
         }
 

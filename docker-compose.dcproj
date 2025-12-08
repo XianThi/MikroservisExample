@@ -16,7 +16,9 @@
     <None Include="docker-compose.yml" />
     <None Include=".dockerignore" />
     <None Include="init-scripts\init-orderdb.sql" />
+    <None Include="init-scripts\init-paymentdb.sql" />
     <None Include="init-scripts\init-productdb.sql" />
+    <None Include="init-scripts\init-rabbitmq.sh" />
     <None Include="init-scripts\init-userdb.sql" />
   </ItemGroup>
 </Project>

@@ -3,8 +3,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using OrderService.Data;
+using OrderService.EventHandlers;
 using OrderService.Infrastructure;
 using OrderService.Interfaces;
+using RabbitMQ.Common;
+using RabbitMQ.Common.Consumers.ConcreteConsumers;
+using RabbitMQ.Common.Events;
 using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -16,8 +20,21 @@ builder.Services.AddDbContext<OrderDbContext>(options =>
         
         
     }).UseSnakeCaseNamingConvention());
+builder.Services.AddRabbitMQCommon(builder.Configuration);
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderService, Service>();
+builder.Services.AddScoped<IRabbitMQPublisher, RabbitMQPublisher>();
+
+// RabbitMQ Event Handlers
+builder.Services.AddScoped<IEventHandler<PaymentProcessedEvent>, PaymentProcessedEventHandler>();
+builder.Services.AddScoped<IEventHandler<RefundProcessedEvent>, RefundProcessedEventHandler>();
+builder.Services.AddScoped<IEventHandler<StockUpdateFailedEvent>, StockUpdateFailedEventHandler>();
+
+// RabbitMQ Consumers
+builder.Services.AddHostedService<PaymentProcessedConsumer>();
+builder.Services.AddHostedService<RefundProcessedConsumer>();
+builder.Services.AddHostedService<StockUpdateFailedConsumer>();
+// Controllers
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
 builder.Services.AddEndpointsApiExplorer();

@@ -36,10 +36,21 @@ namespace ProductService.Infrastructure
             return await _context.Products.FirstOrDefaultAsync(x=>x.Id==id);
         }
 
+        public async Task<int> GetStockAsync(int productId)
+        {
+            return await _context.Products.Where(p => p.Id == productId).Select(p => p.Stock).FirstAsync();
+        }
+
         public async Task<Product> UpdateProduct(Product product)
         {
             _context.Products.Update(product);
             return await _context.SaveChangesAsync().ContinueWith(t => product);
+        }
+
+        public Task UpdateStockAsync(int productId, int quantitiy)
+        {
+            _context.Products.First(p => p.Id == productId).Stock += quantitiy;
+            return _context.SaveChangesAsync();
         }
     }
 }
